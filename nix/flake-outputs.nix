@@ -4,8 +4,6 @@
     homeModules.default = self.modules.homeManager.hydenix;
     nixosModules.default = self.modules.nixos.hydenix;
 
-    overlays.default = import ../hydenix/sources/overlay.nix { inherit inputs; };
-
     lib = {
       vmConfig = import ../lib/vms/nixos-vm.nix;
 

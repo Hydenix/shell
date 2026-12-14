@@ -86,6 +86,15 @@ NixOS or Home Manager module like this:
 { flake.modules.homeManager.hydenix = { config, lib, ... }: { }; }
 ```
 
+The packages under `hydenix/sources` can be built on their own:
+
+```bash
+nix build .#pokego
+nix build .#themes.BlueSky
+nix build .#themes.'"Tokyo Night"'   # quote names that contain spaces
+nix build .#sddm-themes.Agency
+```
+
 To depend on hydenix from your own flake, use `inputs.hydenix.lib.inputs` to
 reach its inputs.
 

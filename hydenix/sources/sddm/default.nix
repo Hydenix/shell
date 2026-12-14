@@ -5,6 +5,6 @@ let
   callTheme = file: import file { inherit pkgs mkSddmTheme; };
 in
 {
-  "Agency" = callTheme ./Agency.nix;
+  "Agency" = callTheme ./agency.nix;
   "sddm-astronaut-theme" = pkgs.sddm-astronaut;
 }
