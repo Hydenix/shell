@@ -1,3 +1,5 @@
+{ flake.modules.nixos.hydenix =
+
 {
   config,
   lib,
@@ -31,3 +33,4 @@ in
     ];
   };
 }
+;}

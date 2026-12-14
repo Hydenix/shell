@@ -1,10 +1,12 @@
+{ flake.modules.homeManager.hydenix =
+
 { pkgs, lib, config, inputs, ... }:
 
 let
   cfg = config.hydenix.hm.browser;
 
   # Handles both local build and template flake inputs path for zen-browser
-  zenInput = if inputs ? zen-browser then inputs.zen-browser else inputs.hydenix.inputs.zen-browser;
+  zenInput = if inputs ? zen-browser then inputs.zen-browser else inputs.hydenix.lib.inputs.zen-browser;
 
   # Map browsers to their packages (using pkgs or zenInput packages)
   browserToPackage = with pkgs; {
@@ -36,3 +38,4 @@ in
     };
   };
 }
+;}

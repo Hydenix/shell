@@ -1,0 +1,42 @@
+name: Update tack pins
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 0 * * 0" # weekly
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  pins:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: cachix/install-nix-action@v24
+
+      - name: Update pins
+        run: nix develop --command tack update
+
+      # A pull request opened with GITHUB_TOKEN does not trigger other
+      # workflows, so check here. A failure stops before the pull request.
+      - name: Check the flake
+        run: nix flake check
+
+      - name: Check the template
+        run: |
+          cd template
+          sed -i 's|url = "github:ClementBobin/hydenix"|url = "path:../"|' flake.nix
+          nix flake check --no-write-lock-file
+          git checkout flake.nix
+
+      - name: Create pull request
+        uses: peter-evans/create-pull-request@v5
+        with:
+          commit-message: "chore(deps): update tack pins"
+          title: "chore(deps): update tack pins"
+          branch: update-tack-pins
+          add-paths: ".tack/pins.lock.json"
+          token: ${{ secrets.GITHUB_TOKEN }}

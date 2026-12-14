@@ -1,3 +1,5 @@
+{ flake.modules.homeManager.hydenix =
+
 {
   config,
   lib,
@@ -276,3 +278,4 @@ in
   };
 
 }
+;}

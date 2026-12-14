@@ -73,6 +73,22 @@ See the full [installation guide](./template/docs/installation.md) for details.
 | [contributing](./template/docs/contributing.md) | commit conventions and pull request process |
 | [community configs](./template/docs/community.md) | real-world configurations from the community |
 
+## working on hydenix
+
+`nix develop` (or `direnv allow`) opens the dev shell. Inputs are pinned in
+`.tack/pins.toml`; run `tack update` to move them.
+
+Every file under `nix/` and `hydenix/modules/` is a flake-parts module. A new
+file under `hydenix/modules/` is picked up without an import, and adds to the
+NixOS or Home Manager module like this:
+
+```nix
+{ flake.modules.homeManager.hydenix = { config, lib, ... }: { }; }
+```
+
+To depend on hydenix from your own flake, use `inputs.hydenix.lib.inputs` to
+reach its inputs.
+
 ## hydenix vm
 
 if your system supports virtualisation, the NixOS VM is a great way to try hydenix without installing it.

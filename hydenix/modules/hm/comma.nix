@@ -1,3 +1,5 @@
+{ flake.modules.homeManager.hydenix =
+
 {
   config,
   lib,
@@ -23,7 +25,7 @@ in
       if inputs ? nix-index-database then
         inputs.nix-index-database.homeModules.nix-index
       else
-        inputs.hydenix.inputs.nix-index-database.homeModules.nix-index
+        inputs.hydenix.lib.inputs.nix-index-database.homeModules.nix-index
     )
   ];
 
@@ -45,3 +47,4 @@ in
     };
   };
 }
+;}

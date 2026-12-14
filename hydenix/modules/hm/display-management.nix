@@ -1,3 +1,5 @@
+{ flake.modules.homeManager.hydenix =
+
 { pkgs-unstable, lib, config, ... }:
 
 let
@@ -26,3 +28,4 @@ in
     home.packages = packagesToInstall;
   };
 }
+;}

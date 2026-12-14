@@ -1,38 +1,10 @@
+{ flake.modules.homeManager.hydenix =
+
 {
   lib,
   ...
 }:
 {
-  imports = [
-    ./hyprland
-    ./theme
-    ./awww.nix
-    ./browser.nix
-    ./comma.nix
-    ./display-management.nix
-    ./dolphin.nix
-    ./editors.nix
-    ./fastfetch.nix
-    ./git.nix
-    ./gtk.nix
-    ./hyde.nix
-    ./lockscreen.nix
-    ./mutable.nix
-    ./notifications.nix
-    ./qt.nix
-    ./rofi.nix
-    ./screenshots.nix
-    ./shell.nix
-    ./social.nix
-    ./spotify.nix
-    ./terminals.nix
-    ./uwsm.nix
-    ./waybar.nix
-    ./wlogout.nix
-    ./xdg.nix
-    ./lua.nix
-  ];
-
   options.hydenix.hm = {
     enable = lib.mkEnableOption "Enable Hydenix home-manager modules globally";
   };
@@ -47,3 +19,4 @@
   };
 
 }
+;}

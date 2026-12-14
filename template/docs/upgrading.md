@@ -17,8 +17,6 @@ edit your `flake.nix` to target a branch, tag, or commit:
 
 ```nix
 inputs = {
-  nixpkgs.follows = "hydenix/nixpkgs";
-
   hydenix = {
     # latest stable (default)
     url = "github:ClementBobin/hydenix";
@@ -36,6 +34,18 @@ inputs = {
 ```
 
 then run `nix flake update hydenix` and rebuild.
+
+## upgrading from a release with flake inputs
+
+hydenix now pins its inputs with tack and declares no flake inputs, so an older
+template flake stops evaluating. Change two things:
+
+1. In `flake.nix`, remove `nixpkgs.follows = "hydenix/nixpkgs";` and your own
+   `nixos-hardware` input unless you want to override hydenix's, then build the
+   `inputs` set as `inputs.hydenix.lib.inputs // inputs`. The current
+   [template flake](../flake.nix) shows how.
+2. In `configuration.nix`, replace `inputs.hydenix.inputs.home-manager` with
+   `inputs.home-manager`.
 
 ## when to upgrade
 

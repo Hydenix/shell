@@ -1,3 +1,5 @@
+{ flake.modules.homeManager.hydenix =
+
 {
   config,
   lib,
@@ -10,14 +12,6 @@ let
   cfgHydenix = config.hydenix.hm;
 in
 {
-  imports = [
-    ./assertions.nix
-    ./hypridle.nix
-    ./options.nix
-    ./shaders.nix
-    ./workflows.nix
-  ];
-
   config = lib.mkIf cfg.enable {
     # Always include packages and base setup
     home.packages = with pkgs; [
@@ -66,3 +60,4 @@ in
     };
   };
 }
+;}

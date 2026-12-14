@@ -1,18 +1,13 @@
-{ inputs }:
+{ pkgs }:
 
-let
-  system = "x86_64-linux";
-  pkgs = import inputs.nixpkgs {
-    inherit system;
-    config.allowUnfree = true;
-  };
-in
 pkgs.mkShell {
   buildInputs = with pkgs; [
     nodejs
     commitlint
     direnv
     nix-direnv
+    tack
+    nixfmt
   ];
 
   shellHook = ''

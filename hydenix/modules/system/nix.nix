@@ -1,3 +1,5 @@
+{ flake.modules.nixos.hydenix =
+
 {
   config,
   inputs,
@@ -48,3 +50,4 @@ in
     };
   };
 }
+;}

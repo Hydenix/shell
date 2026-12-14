@@ -1,10 +1,12 @@
+{ flake.modules.homeManager.hydenix =
+
 { pkgs, lib, config, inputs, ... }:
 
 let
   cfg = config.hydenix.hm.spotify;
 
   # Handles both local build and template flake inputs path
-  spicetifyInput = if inputs ? spicetify-nix then inputs.spicetify-nix else inputs.hydenix.inputs.spicetify-nix;
+  spicetifyInput = if inputs ? spicetify-nix then inputs.spicetify-nix else inputs.hydenix.lib.inputs.spicetify-nix;
 
   spicePkgs = spicetifyInput.legacyPackages.${pkgs.stdenv.system};
 
@@ -92,3 +94,4 @@ in
     };
   };
 }
+;}
