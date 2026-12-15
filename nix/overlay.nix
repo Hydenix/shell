@@ -36,7 +36,7 @@
         {
           # Both built from gallery-themes, which also exposes them itself.
           themes = onlyPackages hydenixPkgs.gallery-themes;
-          sddm-themes = onlyPackages hydenixPkgs.gallery-sddm-theme;
+          sddm-themes = onlyPackages hydenixPkgs.gallery-sddm;
         };
     };
 }
