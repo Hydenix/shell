@@ -13,9 +13,9 @@ let
     Tela-circle-dracula = callPackage ./Tela-circle-dracula.nix { };
     Bibata-Modern-Ice = callPackage ./Bibata-Modern-Ice.nix { };
     hyde = callPackage ./hyde.nix { inherit inputs; };
-    hydenix-sddm-theme = import "${inputs.gallery}/sddm" { pkgs = prev; };
+    gallery-sddm-theme = import "${inputs.gallery}/sddm" { pkgs = prev; };
     # The community themes (hyde-gallery) and the SDDM themes live in their own repo.
-    hydenix-themes = import "${inputs.gallery}/themes" { pkgs = prev; };
+    gallery-themes = import "${inputs.gallery}/themes" { pkgs = prev; };
     hyq = inputs.hyq.packages.${prev.stdenv.hostPlatform.system}.default;
     hydectl = inputs.hydectl.packages.${prev.stdenv.hostPlatform.system}.default;
     hyde-config = inputs.hyde-config.packages.${prev.stdenv.hostPlatform.system}.default;

@@ -24,7 +24,7 @@ jobs:
       - name: Check Template Flake
         run: |
           cd template
-          sed -i 's|url = "github:ClementBobin/hydenix"|url = "path:../"|' flake.nix
+          sed -i 's|url = "github:Hydenix/shell"|url = "path:../"|' flake.nix
           nix flake check
           git checkout flake.nix
           rm -f flake.lock

@@ -19,16 +19,16 @@ edit your `flake.nix` to target a branch, tag, or commit:
 inputs = {
   hydenix = {
     # latest stable (default)
-    url = "github:ClementBobin/hydenix";
+    url = "github:Hydenix/shell";
 
     # dev branch
-    # url = "github:ClementBobin/hydenix/dev";
+    # url = "github:Hydenix/shell/dev";
 
     # specific release tag
-    # url = "github:ClementBobin/hydenix/v1.14.3";
+    # url = "github:Hydenix/shell/v1.14.3";
 
     # specific commit
-    # url = "github:ClementBobin/hydenix/<commit-hash>";
+    # url = "github:Hydenix/shell/<commit-hash>";
   };
 };
 ```
@@ -68,7 +68,7 @@ graph TD
 ```
 
 > [!IMPORTANT]
-> - **always review [release notes](https://github.com/ClementBobin/hydenix/releases) before major updates** — these may contain breaking API changes
+> - **always review [release notes](https://github.com/Hydenix/shell/releases) before major updates** — these may contain breaking API changes
 > - minor and patch updates are safe to apply at any time
 
 ## rolling back

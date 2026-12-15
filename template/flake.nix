@@ -2,7 +2,7 @@
   description = "template for hydenix";
 
   inputs = {
-    hydenix.url = "github:ClementBobin/hydenix";
+    hydenix.url = "github:Hydenix/shell";
     # nixpkgs, home-manager and nixos-hardware come with hydenix. To use your own,
     # add it here under the same name, for example:
     # nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable"; # if you know what you're doing

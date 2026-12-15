@@ -107,10 +107,10 @@ see [home.file options](https://home-manager-options.extranix.com/?query=home.fi
 
 ### how do I add a new theme?
 
-themes must exist in [`themes/` in hydenix-themes](https://github.com/ClementBobin/hydenix-themes/tree/main/themes). to add your own:
+themes must exist in [`themes/` in gallery-themes](https://github.com/Hydenix/gallery). to add your own:
 
 1. open a PR to add a `.nix` file for your theme to that directory.
-2. once merged, run `tack update hydenix-themes`, then add the theme name to `hydenix.hm.theme.themes` in your config.
+2. once merged, run `tack update gallery`, then add the theme name to `hydenix.hm.theme.themes` in your config.
 
 <!-- TODO: link to a full theme contribution guide once it exists -->
 
@@ -173,7 +173,7 @@ home-manager.backupFileExtension = "backup";
 
 ### requesting features
 
-open a [feature request](https://github.com/ClementBobin/hydenix/issues/new?template=feature_request.md) on GitHub, or discuss it in [discord](https://discord.gg/AYbJ9MJez7) first.
+open a [feature request](https://github.com/Hydenix/shell/issues/new?template=feature_request.md) on GitHub, or discuss it in [discord](https://discord.gg/AYbJ9MJez7) first.
 
 <div align="right"><a href="#faq"><img src="https://img.shields.io/badge/Back_to_Top-↑-blue" alt="Back to Top"/></a></div>
 
@@ -196,7 +196,7 @@ you need: VT-x / AMD-V enabled in BIOS, virtio, and OpenGL 3.3+ support on the h
 non-NixOS hosts should wrap the run command with [nixGL](https://github.com/nix-community/nixGL):
 
 ```bash
-nixGL nix run github:ClementBobin/hydenix
+nixGL nix run github:Hydenix/shell
 ```
 
 <details>

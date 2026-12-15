@@ -1,9 +1,9 @@
 <div align="center">
 
 [![NixOS Unstable](https://img.shields.io/badge/NixOS-unstable-ebbcba.svg?style=flat-square&logo=NixOS&logoColor=white)](https://nixos.org)
-[![Release](https://img.shields.io/github/v/release/ClementBobin/hydenix?style=flat-square&color=c79bf0)](https://github.com/ClementBobin/hydenix/releases)
-[![Last Commit](https://img.shields.io/github/last-commit/ClementBobin/hydenix/dev?style=flat-square&color=ebbcba)](https://github.com/ClementBobin/hydenix/commits/dev)
-[![Nix Flake Check](https://img.shields.io/github/actions/workflow/status/ClementBobin/hydenix/flake-check.yml?style=flat-square&color=c79bf0&label=flake%20check)](https://github.com/ClementBobin/hydenix/actions/workflows/flake-check.yml)
+[![Release](https://img.shields.io/github/v/release/Hydenix/shell?style=flat-square&color=c79bf0)](https://github.com/Hydenix/shell/releases)
+[![Last Commit](https://img.shields.io/github/last-commit/Hydenix/shell/dev?style=flat-square&color=ebbcba)](https://github.com/Hydenix/shell/commits/dev)
+[![Nix Flake Check](https://img.shields.io/github/actions/workflow/status/Hydenix/shell/flake-check.yml?style=flat-square&color=c79bf0&label=flake%20check)](https://github.com/Hydenix/shell/actions/workflows/flake-check.yml)
 
 </div>
 
@@ -30,7 +30,7 @@ a nixos and home-manager configuration for [HyDE](https://github.com/HyDE-Projec
 - declarative `hydenix` and `hydenix.hm` configuration options
 - leveraged module system — easily extend, disable, or override any module
 - close feature parity with [HyDE](https://github.com/HyDE-Project/HyDE)
-- every community [hyde-gallery theme](https://github.com/HyDE-Project/hyde-gallery) ([70+ themes](https://github.com/ClementBobin/hydenix-themes), packaged in their own repo)
+- every community [hyde-gallery theme](https://github.com/HyDE-Project/hyde-gallery) ([70+ themes](https://github.com/Hydenix/gallery), packaged in their own repo)
 - reproducible environments with easy rollbacks
 - version control for your entire desktop
 
@@ -40,14 +40,14 @@ a nixos and home-manager configuration for [HyDE](https://github.com/HyDE-Projec
 
 > [!IMPORTANT]
 > some functional programming experience is recommended.\
-> new to nix? see [nix resources](./template/docs/faq.md#how-do-i-learn-more-about-nix) or ask in [discussions](https://github.com/ClementBobin/hydenix/discussions) / [discord](https://discord.gg/AYbJ9MJez7).
+> new to nix? see [nix resources](./template/docs/faq.md#how-do-i-learn-more-about-nix) or ask in [discussions](https://github.com/Hydenix/shell/discussions) / [discord](https://discord.gg/AYbJ9MJez7).
 
 ## quick start
 
 ```bash
 # create a directory and initialise the template
 mkdir hydenix && cd hydenix
-nix flake init -t github:ClementBobin/hydenix
+nix flake init -t github:Hydenix/shell
 
 # generate your hardware configuration
 sudo nixos-generate-config --show-hardware-config > hardware-configuration.nix
@@ -104,7 +104,7 @@ if your system supports virtualisation, the NixOS VM is a great way to try hyden
 
 ```bash
 # run directly from the flake (no install required)
-nix run github:ClementBobin/hydenix
+nix run github:Hydenix/shell
 ```
 
 > [!NOTE]

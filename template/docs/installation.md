@@ -9,7 +9,7 @@
 
 ```bash
 mkdir hydenix && cd hydenix
-nix flake init -t github:ClementBobin/hydenix
+nix flake init -t github:Hydenix/shell
 ```
 
 this copies the template into your current directory. you will find:
@@ -70,7 +70,7 @@ sudo nixos-rebuild switch --flake .#hydenix
 >
 > - [troubleshooting](./troubleshooting.md)
 > - [faq](./faq.md)
-> - [discord](https://discord.gg/AYbJ9MJez7) or [github discussions](https://github.com/ClementBobin/hydenix/discussions)
+> - [discord](https://discord.gg/AYbJ9MJez7) or [github discussions](https://github.com/Hydenix/shell/discussions)
 
 ## 6. reboot and log in
 

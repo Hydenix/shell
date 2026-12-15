@@ -39,7 +39,7 @@ pkgs.mkShell {
 
     echo "Running template flake check..."
     cd template
-    sed -i 's|url = "github:ClementBobin/hydenix"|url = "path:../"|' flake.nix
+    sed -i 's|url = "github:Hydenix/shell"|url = "path:../"|' flake.nix
     nix flake check
     if [ $? -ne 0 ]; then
       echo "Error: template flake check failed"

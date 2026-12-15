@@ -31,7 +31,7 @@ sudo nixos-rebuild switch --flake .#hydenix -v --show-trace
 **common causes:**
 
 - a required option is missing — check [options.md](./options.md) for required fields
-- a theme name does not match the available list — see [hydenix-themes](https://github.com/ClementBobin/hydenix-themes/tree/main/themes)
+- a theme name does not match the available list — see [hydenix-themes](https://github.com/Hydenix/gallery)
 - a file path in `home.file` does not exist in your flake directory
 - files not tracked by git — run `git add .` before rebuilding
 
@@ -107,7 +107,7 @@ some files are intentionally mutable (see [what is mutable.nix](./faq.md#what-is
 
 before opening an issue, please:
 
-1. search [existing issues](https://github.com/ClementBobin/hydenix/issues) — it may already be reported or fixed
+1. search [existing issues](https://github.com/Hydenix/shell/issues) — it may already be reported or fixed
 2. check [CHANGELOG.md](../../CHANGELOG.md) to see if it was recently changed
 3. read through this page and [faq.md](./faq.md)
 
@@ -118,6 +118,6 @@ when opening an issue, include:
 - relevant lines from `journalctl -b` or `~/.local/share/hyprland/hyprland.log`
 - the relevant section of your `configuration.nix` / `modules/hm/default.nix`
 
-→ [open an issue](https://github.com/ClementBobin/hydenix/issues/new)
+→ [open an issue](https://github.com/Hydenix/shell/issues/new)
 → [ask in discord](https://discord.gg/AYbJ9MJez7)
-→ [github discussions](https://github.com/ClementBobin/hydenix/discussions)
+→ [github discussions](https://github.com/Hydenix/shell/discussions)
