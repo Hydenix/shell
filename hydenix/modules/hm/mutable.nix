@@ -1,3 +1,5 @@
+{ flake.modules.homeManager.hydenix =
+
 # This module extends home.file, xdg.configFile and xdg.dataFile with the `mutable` option.
 {
   config,
@@ -135,3 +137,4 @@ in
       (lib.hm.dag.entryAfter [ "linkGeneration" ] command);
   };
 }
+;}

@@ -1,0 +1,49 @@
+# hydenix's inputs. The exact revisions are in pins.lock.json.
+#   tack update          move every pin to the newest revision of its url
+#   tack update <name>   move one
+
+[tack]
+# Lets a config that pins hydenix with tack override these (for example
+# `follows = { nixpkgs = "nixpkgs" }`).
+recomposable = true
+
+[inputs.nixpkgs]
+url = "github:nixos/nixpkgs/release-26.05"
+
+[inputs.home-manager]
+url = "github:nix-community/home-manager/release-26.05"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.nixos-hardware]
+url = "github:nixos/nixos-hardware"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.hyde]
+url = "github:HyDE-Project/HyDE/v26.08.21"
+flake = false
+
+# HyDE related binaries
+[inputs.hyq]
+url = "github:Hydenix/hyprquery"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.hydectl]
+url = "github:Hydenix/hydectl"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.hyde-config]
+url = "github:Hydenix/hyde-config"
+follows = { nixpkgs = "nixpkgs" }
+
+# The community HyDE themes (hyde-gallery) and the SDDM themes. Plain source: hydenix imports
+# its themes/ and sddm/ directories with its own nixpkgs.
+[inputs.gallery]
+url = "github:Hydenix/gallery"
+flake = false
+
+[inputs.flake-parts]
+url = "github:hercules-ci/flake-parts"
+follows = { nixpkgs-lib = "nixpkgs" }
+
+[inputs.import-tree]
+url = "github:denful/import-tree"

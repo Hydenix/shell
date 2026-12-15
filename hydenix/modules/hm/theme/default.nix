@@ -1,3 +1,5 @@
+{ flake.modules.homeManager.hydenix =
+
 {
   config,
   lib,
@@ -8,7 +10,7 @@ let
   cfg = config.hydenix.hm.theme;
 
   # Helper function to find a theme package by name, returns null if not found
-  findThemeByName = themeName: pkgs.hydenix-themes.${themeName} or null;
+  findThemeByName = themeName: pkgs.gallery-theme.${themeName} or null;
 
   # Filter out themes that don't have corresponding packages
   availableThemes = lib.filter (themeName: findThemeByName themeName != null) cfg.themes;
@@ -63,7 +65,7 @@ in
     # Create a combined theme package using symlinkJoin with only selected themes
     home.packages = [
       (pkgs.symlinkJoin {
-        name = "hydenix-themes";
+        name = "gallery-themes";
         paths = lib.filter (p: p != null) (map findThemeByName availableThemes);
         meta = {
           description = "Combined HyDE themes package";
@@ -232,3 +234,4 @@ in
 
   };
 }
+;}

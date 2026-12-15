@@ -2,409 +2,271 @@
 
 # faq
 
-## general FAQ
+- [general](#general)
+  - [why should I use NixOS?](#why-should-i-use-nixos)
+  - [how do I learn more about nix?](#how-do-i-learn-more-about-nix)
+- [hydenix](#hydenix)
+  - [what are the module options?](#what-are-the-module-options)
+  - [what if I want to customise hydenix?](#what-if-i-want-to-customise-hydenix)
+  - [how do I persist changes across rebuilds?](#how-do-i-persist-changes-across-rebuilds)
+  - [how do I add a new theme?](#how-do-i-add-a-new-theme)
+  - [why do themes still appear after I remove them?](#why-do-themes-still-appear-after-i-remove-them)
+  - [what is mutable.nix?](#what-is-mutablenix)
+  - [common errors](#common-errors)
+  - [requesting features](#requesting-features)
+  - [what are some example configurations?](#what-are-some-example-configurations)
+- [other](#other)
+  - [how do I run hyprland in a vm?](#how-do-i-run-hyprland-in-a-vm)
 
-- [faq](#faq)
-  - [general FAQ](#general-faq)
-    - [why should I use nixos?](#why-should-i-use-nixos)
-    - [how do I learn more about nix?](#how-do-i-learn-more-about-nix)
-  - [hydenix FAQ](#hydenix-faq)
-    - [how do I upgrade hydenix?](#how-do-i-upgrade-hydenix)
-    - [when should I upgrade?](#when-should-i-upgrade)
-    - [how do I fix (nix error / system error / bug / etc)?](#how-do-i-fix-nix-error--system-error--bug--etc)
-    - [common errors](#common-errors)
-      - [`Existing file '...' is in the way of '...'`](#existing-file--is-in-the-way-of-)
-    - [what are the module options?](#what-are-the-module-options)
-    - [what if I want to customize hydenix?](#what-if-i-want-to-customize-hydenix)
-    - [what are some example configurations?](#what-are-some-example-configurations)
-    - [how do I persist changes on reboot/rebuild/etc?](#how-do-i-persist-changes-on-rebootrebuildetc)
-    - [how do I add a new theme?](#how-do-i-add-a-new-theme)
-    - [what is mutable.nix?](#what-is-mutablenix)
-    - [why do themes still show after I remove them from `hydenix.hm.theme.themes`?](#why-do-themes-still-show-after-i-remove-them-from-hydenixhmthemethemes)
-    - [requesting features](#requesting-features)
-  - [other faq](#other-faq)
-    - [how do I run hyprland in a vm?](#how-do-i-run-hyprland-in-a-vm)
+---
 
-### why should I use nixos?
+## general
 
-nixos offers several key advantages:
+### why should I use NixOS?
 
-1. **reproducible setups**: roll back to working states instantly if something breaks.
-2. **configuration as code**: version control your entire OS setup.
-3. **no dependency hell**: packages are isolated, allowing multiple versions side by side.
-4. **declarative approach**: describe the desired end state rather than steps to achieve it.
-5. **risk-free experimentation**: test configurations without permanent consequences.
-6. **developer-friendly**: create isolated environments with precise dependencies.
+NixOS offers several key advantages:
 
-there's a learning curve, but the benefits are worth it.
+1. **reproducible setups** — roll back to a working state instantly if something breaks.
+2. **configuration as code** — version-control your entire OS setup with git.
+3. **no dependency hell** — packages are isolated; multiple versions can coexist.
+4. **declarative approach** — describe the desired state, not the steps to get there.
+5. **risk-free experimentation** — test configurations without permanent consequences.
+6. **developer-friendly** — spin up isolated environments with precise dependencies.
 
-<div align="right">
-  <a href="#faq">
-    <img src="https://img.shields.io/badge/Back_to_Top-↑-blue" alt="Back to Top" />
-  </a>
-</div>
+there is a learning curve, but the benefits compound over time.
+
+<div align="right"><a href="#faq"><img src="https://img.shields.io/badge/Back_to_Top-↑-blue" alt="Back to Top"/></a></div>
 
 ### how do I learn more about nix?
 
 > [!TIP]
-> nix is a powerful package manager and configuration system that can be overwhelming at first. here are some resources to help you get started:
+> nix can feel overwhelming at first. these resources are a great starting point:
 
-general resources
-
-- [nix packages](https://search.nixos.org/packages)
-- [nix options](https://search.nixos.org/options)
-- [home manager options](https://home-manager-options.extranix.com/?query=&release=master)
+- [nix packages search](https://search.nixos.org/packages)
+- [nixos options search](https://search.nixos.org/options)
+- [home-manager options](https://home-manager-options.extranix.com/?query=&release=master)
 - [nixos wiki](https://nixos.wiki)
-- [nixpkgs discussions](https://discourse.nixos.org)
+- [nixpkgs discourse](https://discourse.nixos.org)
 - [nixpkgs issues](https://github.com/NixOS/nixpkgs/issues)
 
-<div align="right">
-  <a href="#faq">
-    <img src="https://img.shields.io/badge/Back_to_Top-↑-blue" alt="Back to Top" />
-  </a>
-</div>
+<div align="right"><a href="#faq"><img src="https://img.shields.io/badge/Back_to_Top-↑-blue" alt="Back to Top"/></a></div>
 
-## hydenix FAQ
+---
 
-### how do I upgrade hydenix?
+## hydenix
 
-hydenix can be upgraded, downgraded, or version locked easy.
-in your template flake folder, update hydenix to main using
+### what are the module options?
 
-```bash
-nix flake update hydenix
-```
+see [options.md](./options.md) for the full list of `hydenix.*` and `hydenix.hm.*` options, with types, defaults, and examples.
 
-or define a specific version in your `flake.nix` template
+<div align="right"><a href="#faq"><img src="https://img.shields.io/badge/Back_to_Top-↑-blue" alt="Back to Top"/></a></div>
+
+### what if I want to customise hydenix?
+
+hydenix is designed to be extended. you can:
+
+- **use module options** — most behaviour is controllable via `hydenix.*` and `hydenix.hm.*` options (see [options.md](./options.md)).
+- **use `extraConfig`** — for hyprland, kitty, shell, and waybar, append raw config via the `extraConfig` / `configText` / `userStyle` options.
+- **disable a module and write your own** — set `hydenix.hm.<module>.enable = false` and add your own NixOS/home-manager config alongside it.
+- **import your own modules and flakes** — add inputs to `flake.nix` and import them in `configuration.nix` or `modules/hm/default.nix`.
+
+> [!NOTE]
+> overriding module internals can cause subtle breakage. ask in [discord](https://discord.gg/AYbJ9MJez7) if you're unsure.
+
+<div align="right"><a href="#faq"><img src="https://img.shields.io/badge/Back_to_Top-↑-blue" alt="Back to Top"/></a></div>
+
+### how do I persist changes across rebuilds?
+
+> [!IMPORTANT]
+> do not edit mutable runtime files directly — they may be overwritten on the next rebuild.\
+> all persistent changes must live in your flake.
+
+**themes** — if you switch themes at runtime (e.g. with `Meta + Shift + T`), update your flake to make it permanent:
 
 ```nix
-inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    hydenix = {
-      # Available inputs:
-      # Main: github:ClementBobin/hydenix
-      # Dev: github:ClementBobin/hydenix/dev
-      # Commit: github:ClementBobin/hydenix/<commit-hash>
-      # Version: github:ClementBobin/hydenix/v1.0.0
-      url = "github:ClementBobin/hydenix";
-    };
-  };
+hydenix.hm.theme.active = "Tokyo-Night";
 ```
 
-run `nix flake update hydenix` again to load the update, then rebuild your system to apply the changes
+**other runtime files** — use `home.file` in `modules/hm/default.nix` to pin any file from your flake:
 
-### when should I upgrade?
+```nix
+home.file = {
+  # pin kitty config
+  # cp ~/.config/kitty/kitty.conf ~/path/to/flake/kitty.conf
+  ".config/kitty/kitty.conf".source = ./kitty.conf;
 
-```mermaid
-graph TD
-    A[v2.3.1] --> B[major]
-    A --> C[minor]
-    A --> D[patch]
-    B --> E[breaking changes<br>review release notes for api changes]
-    C --> F[new features<br>safe to update]
-    D --> G[bug fixes<br>safe to update]
-
-    style A fill:#c79bf0,stroke:#ebbcba,stroke-width:2px,color:#000
-    style B fill:#ebbcba,stroke:#c79bf0,stroke-width:2px,color:#000
-    style C fill:#ebbcba,stroke:#c79bf0,stroke-width:2px,color:#000
-    style D fill:#ebbcba,stroke:#c79bf0,stroke-width:2px,color:#000
-    style E fill:#f6f6f6,stroke:#c79bf0,stroke-width:2px,color:#000
-    style F fill:#f6f6f6,stroke:#c79bf0,stroke-width:2px,color:#000
-    style G fill:#f6f6f6,stroke:#c79bf0,stroke-width:2px,color:#000
+  # pin waybar layout state
+  # cp ~/.config/waybar/config.ctl ~/path/to/flake/config.ctl
+  ".config/waybar/config.ctl".source = ./config.ctl;
+};
 ```
 
-- **always review [release notes](https://github.com/ClementBobin/hydenix/releases) for major updates (api changes)**
-- keep up with patches for stability
-- update to minor versions for new features
+see [home.file options](https://home-manager-options.extranix.com/?query=home.file&release=master) for more.
 
-### how do I fix (nix error / system error / bug / etc)?
+<div align="right"><a href="#faq"><img src="https://img.shields.io/badge/Back_to_Top-↑-blue" alt="Back to Top"/></a></div>
 
-please see the [troubleshooting](./troubleshooting.md) guide for more information on how to diagnose and fix issues.
-or create an issue in the [hydenix GitHub repository](https://github.com/ClementBobin/hydenix/issues).
+### how do I add a new theme?
+
+themes must exist in [`themes/` in gallery-themes](https://github.com/Hydenix/gallery). to add your own:
+
+1. open a PR to add a `.nix` file for your theme to that directory.
+2. once merged, run `tack update gallery`, then add the theme name to `hydenix.hm.theme.themes` in your config.
+
+<!-- TODO: link to a full theme contribution guide once it exists -->
+
+<div align="right"><a href="#faq"><img src="https://img.shields.io/badge/Back_to_Top-↑-blue" alt="Back to Top"/></a></div>
+
+### why do themes still appear after I remove them?
+
+themes are installed to `~/.config/hyde/themes/` at activation time and are not automatically removed when you drop them from `hydenix.hm.theme.themes`. to clean them up manually:
+
+```bash
+rm -rf ~/.config/hyde/themes/THEME_NAME
+```
+
+<div align="right"><a href="#faq"><img src="https://img.shields.io/badge/Back_to_Top-↑-blue" alt="Back to Top"/></a></div>
+
+### what is mutable.nix?
+
+`mutable.nix` is a custom home-manager module that extends `home.file`, `xdg.configFile`, and `xdg.dataFile` with a `mutable` option. files marked `mutable = true` are **copied** rather than symlinked, making them writable at runtime (e.g. for HyDE's theme switcher, wallbash, etc.).
+
+key points:
+- mutable files can be changed at runtime by HyDE scripts.
+- they are re-copied from the store on each rebuild, so runtime changes are not permanent (see [how do I persist changes](#how-do-i-persist-changes-across-rebuilds)).
+- use `home.activation` with `lib.hm.dag.entryAfter [ "mutableGeneration" ]` to run scripts after mutable files are laid down.
+
+credit: [@piousdeer](https://gist.github.com/piousdeer/b29c272eaeba398b864da6abf6cb5daa)
+
+<div align="right"><a href="#faq"><img src="https://img.shields.io/badge/Back_to_Top-↑-blue" alt="Back to Top"/></a></div>
 
 ### common errors
 
 #### `Existing file '...' is in the way of '...'`
 
-this error occurs when home-manager tries to manage a file that already exists and wasn't created by home-manager.
+home-manager tries to create a file that already exists and was not created by home-manager.
 
-example:
-
-```bash
-Existing file '/home/user/.config/kitty/kitty.conf' is in the way of '/nix/store/...-home-manager-files/.config/kitty/kitty.conf'
-```
-
-**solution 1: remove existing files (recommended)**
-
-remove the conflicting files and let home-manager recreate them:
+**solution 1 — remove the conflicting file:**
 
 ```bash
-# Remove the specific file
 rm ~/.config/kitty/kitty.conf
-
-# Or remove entire config directory if needed (careful not to delete important files)
-rm -rf ~/.config/kitty/
+sudo nixos-rebuild switch --flake .#hydenix
 ```
 
-**solution 2: backup existing files**
-
-if you want to preserve your existing configuration:
+**solution 2 — back it up first:**
 
 ```bash
-# Create backup
-mv ~/.config/kitty/kitty.conf ~/.config/kitty/kitty.conf.backup
-
-# Then rebuild to let home-manager create the new file
-sudo nixos-rebuild switch
+mv ~/.config/kitty/kitty.conf ~/.config/kitty/kitty.conf.bak
+sudo nixos-rebuild switch --flake .#hydenix
 ```
 
-**solution 3: force home-manager to backup automatically**
-
-add this to your `configuration.nix` to automatically backup conflicting files:
+**solution 3 — let home-manager back up automatically (one-time):**
 
 ```nix
-{
-  home-manager.backupFileExtension = "backup";
-}
+# configuration.nix
+home-manager.backupFileExtension = "backup";
 ```
-
-this will automatically rename existing files with a `.backup` extension when home-manager encounters conflicts, allowing the rebuild to proceed without manual intervention only once.
 
 > [!WARNING]
-> if there is a conflict again, home-manager will error for you to manually resolve it. i don't include this by default as automating backups may not be ideal for users and it does not really solve the issue with managing backups
+> this only works once. if the conflict appears again after the next rebuild you will need to resolve it manually.
 
-### what are the module options?
-
-Visit [options.md](./options.md) for more information on the module options.
-
-### what if I want to customize hydenix?
-
-hydenix is designed to be customizable outside of the module options. write your own modules, import your own flakes, packages, etc.
-
-if you need to disable any of the modules above in [module options](#what-are-the-module-options), simply disable the module and write your own configuration. ideally referencing the module in the source code.
-
-note however, it's very easy to overwrite hydenix defaults this way and may lead to bugs. feel free to ask questions in our [discord](https://discord.gg/AYbJ9MJez7) if you need help.
-
-<div align="right">
-  <a href="#faq">
-    <img src="https://img.shields.io/badge/Back_to_Top-↑-blue" alt="Back to Top" />
-  </a>
-</div>
-
-### what are some example configurations?
-
-see [community configs](./community.md) for examples.
-
-### how do I persist changes on reboot/rebuild/etc?
-
-> [!IMPORTANT]
-> do not edit any mutable files at runtime as they may be overwritten on rebuild <br>
-> all edits must be done in your flake via nixos & home-manager options
-
-some state files in hydenix are mutable by design. this allows certain theme changes during runtime.
-
-example:
-
-lets say you have the default theme set to `Catppuccin Mocha` in `hydenix.hm.theme.active`.
-
-you change a theme during runtime using `Meta + Shift + T` to `Catppuccin Latte`.
-your config is unchanged so when you reboot/relog/rebuild, the theme will revert to `Catppuccin Mocha`.
-
-```nix
-{
-  hydenix.hm.theme.active = "Catppuccin Mocha";
-}
-```
-
-simply change the theme in your config to match your desired theme and rebuild.
-
-```nix
-{
-  hydenix.hm.theme.active = "Catppuccin Latte";
-}
-```
-
-but what about file you want to stop from reverting? waybar position or kitty config?
-home-managers `home.file` allows you to do this
-
-```nix
-# any file in `./modules/hm/`
-{
-  home.file = {
-    # copy kitty config to your template flake
-    # cp ~/.config/kitty/kitty.conf ~/path/to/flake/kitty.conf
-    ".config/kitty/kitty.conf" = {
-      source = ./kitty.conf; # path to your kitty config in your template flake
-    };
-    # copy waybar position state to your template flake
-    # cp ~/.config/waybar/config.ctl ~/path/to/flake/config.ctl
-    ".config/waybar/config.ctl" = {
-      source = ./config.ctl; # path to your waybar config in your template flake
-    };
-  };
-}
-```
-
-see [home.file options](https://home-manager-options.extranix.com/?query=home.file&release=master) for more information
-
-<div align="right">
-  <a href="#faq">
-    <img src="https://img.shields.io/badge/Back_to_Top-↑-blue" alt="Back to Top" />
-  </a>
-</div>
-
-### how do I add a new theme?
-
-<!-- TODO: docs: Add a guide on how to add a new theme -->
-
-### what is mutable.nix?
-
-> [!IMPORTANT]
-> do not edit any mutable files at runtime as they may be overwritten on rebuild <br>
-> all edits must be done in your flake via nixos & home-manager options
-
-`mutable.nix` is a custom module that allows certain files to be copied instead of symlinked during system builds, making them writable at runtime. key points:
-
-- extends `home.file`, `xdg.configFile`, and `xdg.dataFile` with a `mutable` option
-- files marked as `mutable = true` (and `force = true`) will be writable
-- changes persist across rebuilds
-- useful for programs that need runtime configuration changes
-
-example usage in scripts:
-
-```nix
-home.activation = {
-    example = lib.hm.dag.entryAfter [ "mutableGeneration" ] ''
-        $DRY_RUN_CMD echo "example"
-    '';
-}
-```
-
-credit: [@piousdeer](https://gist.github.com/piousdeer/b29c272eaeba398b864da6abf6cb5daa)
-
-<div align="right">
-  <a href="#faq">
-    <img src="https://img.shields.io/badge/Back_to_Top-↑-blue" alt="Back to Top" />
-  </a>
-</div>
-
-### why do themes still show after I remove them from `hydenix.hm.theme.themes`?
-
-themes are saved in `~/.config/hydenix/themes` so they will still show after you remove them from `hydenix.hm.theme.themes`.
-to clear the saved themes, run `rm -rf ~/.config/hydenix/themes/THEME_NAME` for each theme you want to remove.
-
-<div align="right">
-  <a href="#faq">
-    <img src="https://img.shields.io/badge/Back_to_Top-↑-blue" alt="Back to Top" />
-  </a>
-</div>
+<div align="right"><a href="#faq"><img src="https://img.shields.io/badge/Back_to_Top-↑-blue" alt="Back to Top"/></a></div>
 
 ### requesting features
 
-please open a [feature request](https://github.com/ClementBobin/hydenix/issues/new?template=feature_request.md) if you have any feature requests.
+open a [feature request](https://github.com/Hydenix/shell/issues/new?template=feature_request.md) on GitHub, or discuss it in [discord](https://discord.gg/AYbJ9MJez7) first.
 
-<div align="right">
-  <a href="#faq">
-    <img src="https://img.shields.io/badge/Back_to_Top-↑-blue" alt="Back to Top" />
-  </a>
-</div>
+<div align="right"><a href="#faq"><img src="https://img.shields.io/badge/Back_to_Top-↑-blue" alt="Back to Top"/></a></div>
 
-## other faq
+### what are some example configurations?
+
+see [community configs](./community.md).
+
+<div align="right"><a href="#faq"><img src="https://img.shields.io/badge/Back_to_Top-↑-blue" alt="Back to Top"/></a></div>
+
+---
+
+## other
 
 ### how do I run hyprland in a vm?
 
-hyprland vm is not well supported. check out [hyprland - running in a vm](https://wiki.hyprland.org/Getting-Started/Installation/#running-in-a-vm)
+Hyprland in a VM is not well supported upstream. see [hyprland — running in a VM](https://wiki.hyprland.org/Getting-Started/Installation/#running-in-a-vm) for the latest guidance.
 
-best bet is to have virtio, opengl, and VT-x support
+you need: VT-x / AMD-V enabled in BIOS, virtio, and OpenGL 3.3+ support on the host.
 
-non-nixos hosts should run with [nixGL](https://github.com/nix-community/nixGL) eg `nixGL nix run .`
+non-NixOS hosts should wrap the run command with [nixGL](https://github.com/nix-community/nixGL):
+
+```bash
+nixGL nix run github:Hydenix/shell
+```
 
 <details>
-<summary>hardware requirements</summary>
-CPU
+<summary>host hardware requirements</summary>
 
-- Intel CPU with VT-x or AMD CPU with AMD-V
-- Virtualization enabled in BIOS/UEFI
+**CPU**
+- Intel with VT-x or AMD with AMD-V
+- virtualisation enabled in BIOS/UEFI
 
-GPU
-
-- NVIDIA: GTX 600+ series (proprietary drivers)
-- AMD: HD 7000+ series
-- Intel: HD 4000+ (Ivy Bridge)
-- OpenGL 3.3+ support required
+**GPU**
+- NVIDIA GTX 600+ (proprietary driver)
+- AMD HD 7000+
+- Intel HD 4000+ (Ivy Bridge)
+- OpenGL 3.3+ required
 
 </details>
 
-<br>
-
 <details>
-<summary>1. install drivers</summary>
+<summary>1. install host drivers</summary>
 
 ```bash
-# Nvidia
-sudo apt install nvidia-driver nvidia-utils     # Debian/Ubuntu
-sudo pacman -S nvidia nvidia-utils              # Arch
-# NixOS configuration
-{
-  hardware.graphics.enable = true;
-  hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.stable;
-  hardware.nvidia.modesetting.enable = true;
-}
+# NVIDIA
+# Debian/Ubuntu
+sudo apt install nvidia-driver nvidia-utils
+# Arch
+sudo pacman -S nvidia nvidia-utils
+# NixOS
+{ hardware.graphics.enable = true;
+  hardware.nvidia.modesetting.enable = true; }
 
 # AMD
-sudo apt install mesa-utils vulkan-tools        # Debian/Ubuntu
-sudo pacman -S mesa lib32-mesa vulkan-radeon    # Arch
-# NixOS configuration
-{
-  hardware.graphics.enable = true;
-  hardware.graphics.extraPackages = with pkgs; [ amdvlk ];
-}
+# Debian/Ubuntu
+sudo apt install mesa-utils vulkan-tools
+# Arch
+sudo pacman -S mesa lib32-mesa vulkan-radeon
+# NixOS
+{ hardware.graphics.enable = true;
+  hardware.graphics.extraPackages = with pkgs; [ amdvlk ]; }
 
 # Intel
-sudo apt install mesa-utils intel-media-va-driver  # Debian/Ubuntu
-sudo pacman -S mesa lib32-mesa intel-media-driver  # Arch
-# NixOS configuration
-{
-  hardware.graphics.enable = true;
-  hardware.graphics.extraPackages = with pkgs; [ intel-media-driver ];
-}
+# Debian/Ubuntu
+sudo apt install mesa-utils intel-media-va-driver
+# Arch
+sudo pacman -S mesa lib32-mesa intel-media-driver
+# NixOS
+{ hardware.graphics.enable = true;
+  hardware.graphics.extraPackages = with pkgs; [ intel-media-driver ]; }
 
-# KVM modprobe
-modprobe kvm
-modprobe kvm_intel # or kvm_amd
-# NixOS configuration
-{
-  boot.kernelModules = [ "kvm-intel" ]; # or "kvm-amd" for AMD processors
-  virtualisation.libvirtd.enable = true;
-}
+# KVM
+modprobe kvm && modprobe kvm_intel  # or kvm_amd
+# NixOS
+{ boot.kernelModules = [ "kvm-intel" ];  # or kvm-amd
+  virtualisation.libvirtd.enable = true; }
 ```
 
 </details>
-
-<div style="margin-top: 10px;"></div>
 
 <details>
 <summary>2. verify setup</summary>
 
 ```bash
-# Verify KVM support
-egrep -c '(vmx|svm)' /proc/cpuinfo    # Should return > 0
-lsmod | grep kvm                       # Check KVM modules
-
-# Host: Check OpenGL
+egrep -c '(vmx|svm)' /proc/cpuinfo   # should return > 0
+lsmod | grep kvm
 glxinfo | grep "OpenGL"
 ```
 
 </details>
 
-<div style="margin-top: 10px;"></div>
-
 <details>
-<summary>3. setup the vm</summary>
-
-to set up the vm, follow the instructions in the [hyprland - running in a vm](https://wiki.hyprland.org/Getting-Started/Installation/#running-in-a-vm) guide.
-
-additionally, the following qemu options have been found to be successful:
+<summary>3. recommended QEMU flags</summary>
 
 ```bash
 -device virtio-vga-gl
@@ -421,8 +283,4 @@ additionally, the following qemu options have been found to be successful:
 
 </details>
 
-<div align="right">
-  <a href="#faq">
-    <img src="https://img.shields.io/badge/Back_to_Top-↑-blue" alt="Back to Top" />
-  </a>
-</div>
+<div align="right"><a href="#faq"><img src="https://img.shields.io/badge/Back_to_Top-↑-blue" alt="Back to Top"/></a></div>

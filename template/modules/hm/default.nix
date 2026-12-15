@@ -13,5 +13,5 @@
 
   # hydenix home-manager options go here
   hydenix.hm.enable = true;
-  # Visit https://github.com/ClementBobin/hydenix/blob/main/docs/options.md for more options
+  # Visit https://github.com/Hydenix/shell/blob/main/docs/options.md for more options
 }

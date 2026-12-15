@@ -2,28 +2,29 @@
   description = "template for hydenix";
 
   inputs = {
-    nixpkgs = {
-      # url = "github:nixos/nixpkgs/nixos-unstable"; # uncomment this if you know what you're doing
-      follows = "hydenix/nixpkgs"; # then comment this
-    };
-    hydenix.url = "github:ClementBobin/hydenix";
-    nixos-hardware.url = "github:nixos/nixos-hardware/master";
+    hydenix.url = "github:Hydenix/shell";
+    # nixpkgs, home-manager and nixos-hardware come with hydenix. To use your own,
+    # add it here under the same name, for example:
+    # nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable"; # if you know what you're doing
   };
 
   outputs =
-    { ... }@inputs:
+    { hydenix, ... }@args:
     let
+      # hydenix's inputs, overridden by anything declared above
+      inputs = hydenix.lib.inputs // args;
+
       hydenixConfig = inputs.nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         specialArgs = {
-          inputs = inputs;
+          inherit inputs;
         };
         modules = [
           ./configuration.nix
         ];
       };
-      vmConfig = inputs.hydenix.lib.vmConfig {
-        inputs = inputs;
+      vmConfig = hydenix.lib.vmConfig {
+        inherit inputs;
         nixosConfiguration = hydenixConfig;
       };
     in

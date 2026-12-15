@@ -1,3 +1,5 @@
+{ flake.modules.nixos.hydenix =
+
 {
   config,
   lib,
@@ -39,7 +41,6 @@ in
 
     hardware.bluetooth = {
       enable = true;
-      powerOnBoot = true;
       settings = {
         General = {
           Enable = "Source,Sink,Media,Socket";
@@ -50,7 +51,6 @@ in
 
     services = {
       upower.enable = true;
-      openssh.enable = true;
       libinput.enable = true;
     };
 
@@ -60,3 +60,4 @@ in
     services.gvfs.enable = true;
   };
 }
+;}

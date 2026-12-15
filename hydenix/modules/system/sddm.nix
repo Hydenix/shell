@@ -1,3 +1,5 @@
+{ flake.modules.nixos.hydenix =
+
 {
   config,
   lib,
@@ -9,7 +11,7 @@ let
   cfg = config.hydenix.sddm;
 
   # Helper function to find a theme package by name, returns null if not found
-  findThemeByName = themeName: pkgs.hydenix-sddm-theme.${themeName} or null;
+  findThemeByName = themeName: pkgs.gallery-sddm.${themeName} or null;
 
   # Filter out themes that don't have corresponding packages
   activeThemePkg = findThemeByName cfg.theme;
@@ -46,9 +48,7 @@ in
       theme = if activeThemePkg != null
         then "${activeThemePkg}/share/sddm/themes/${cfg.theme}"
         else cfg.theme;
-      wayland = {
-        enable = true;
-      };
+      wayland.enable = true;
       extraPackages = with pkgs.kdePackages; [
         qtsvg
         qtmultimedia
@@ -70,3 +70,4 @@ in
     };
   };
 }
+;}
