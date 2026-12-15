@@ -2,14 +2,18 @@
 {
   perSystem =
     { system, self', ... }:
+    let
+      vm =
+        (import ../lib/vms/nixos-vm.nix {
+          inherit inputs;
+          nixosConfiguration = self.nixosConfigurations.default;
+        }).config.system.build.vm;
+    in
     {
       packages = {
-        # Use the VM configuration as default
-        default =
-          (import ../lib/vms/nixos-vm.nix {
-            inherit inputs;
-            nixosConfiguration = self.nixosConfigurations.default;
-          }).config.system.build.vm;
+        # Use the VM configuration as default (also reachable as `.#vm`)
+        default = vm;
+        inherit vm;
 
         # Helper to manage hyde updates
         hyde-update = import ../lib/hyde-update { inherit inputs; };
