@@ -18,22 +18,9 @@ follows = { nixpkgs = "nixpkgs" }
 url = "github:nixos/nixos-hardware"
 follows = { nixpkgs = "nixpkgs" }
 
-# For comma and command-not-found.
-[inputs.nix-index-database]
-url = "github:nix-community/nix-index-database"
-follows = { nixpkgs = "nixpkgs" }
-
 [inputs.hyde]
 url = "github:HyDE-Project/HyDE/v26.08.21"
 flake = false
-
-[inputs.spicetify-nix]
-url = "github:Gerg-L/spicetify-nix"
-follows = { nixpkgs = "nixpkgs" }
-
-[inputs.zen-browser]
-url = "github:youwen5/zen-browser-flake"
-follows = { nixpkgs = "nixpkgs" }
 
 # HyDE related binaries
 [inputs.hyq]
