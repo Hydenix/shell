@@ -14,7 +14,6 @@
       };
     in
     {
-      # hyde-gallery is left out: its source hash is empty, so it cannot build.
       packages = {
         inherit (hydenixPkgs)
           Bibata-Modern-Ice
@@ -35,6 +34,7 @@
           ];
         in
         {
+          # Both built from hydenix-themes, which also exposes them itself.
           themes = onlyPackages hydenixPkgs.hydenix-themes;
           sddm-themes = onlyPackages hydenixPkgs.hydenix-sddm-theme;
         };

@@ -31,7 +31,7 @@ sudo nixos-rebuild switch --flake .#hydenix -v --show-trace
 **common causes:**
 
 - a required option is missing — check [options.md](./options.md) for required fields
-- a theme name does not match the available list — see [sources/themes](https://github.com/ClementBobin/hydenix/tree/dev/hydenix/sources/themes)
+- a theme name does not match the available list — see [hydenix-themes](https://github.com/ClementBobin/hydenix-themes/tree/main/themes)
 - a file path in `home.file` does not exist in your flake directory
 - files not tracked by git — run `git add .` before rebuilding
 

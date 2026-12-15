@@ -48,6 +48,12 @@ follows = { nixpkgs = "nixpkgs" }
 url = "github:ClementBobin/hyde-config"
 follows = { nixpkgs = "nixpkgs" }
 
+# The community HyDE themes (hyde-gallery) and the SDDM themes. Plain source: hydenix imports
+# its themes/ and sddm/ directories with its own nixpkgs.
+[inputs.hydenix-themes]
+url = "github:ClementBobin/hydenix-themes"
+flake = false
+
 [inputs.flake-parts]
 url = "github:hercules-ci/flake-parts"
 follows = { nixpkgs-lib = "nixpkgs" }

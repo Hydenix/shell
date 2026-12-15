@@ -30,7 +30,7 @@ a nixos and home-manager configuration for [HyDE](https://github.com/HyDE-Projec
 - declarative `hydenix` and `hydenix.hm` configuration options
 - leveraged module system — easily extend, disable, or override any module
 - close feature parity with [HyDE](https://github.com/HyDE-Project/HyDE)
-- every community [hyde-gallery theme](https://github.com/HyDE-Project/hyde-gallery) ([70+ themes](https://github.com/ClementBobin/hydenix/tree/dev/hydenix/sources/themes))
+- every community [hyde-gallery theme](https://github.com/HyDE-Project/hyde-gallery) ([70+ themes](https://github.com/ClementBobin/hydenix-themes), packaged in their own repo)
 - reproducible environments with easy rollbacks
 - version control for your entire desktop
 

@@ -73,12 +73,12 @@ the changelog is generated automatically from these messages — well-formatted 
 
 ## adding a theme
 
-1. add a `.nix` file under [`hydenix/sources/themes/`](https://github.com/ClementBobin/hydenix/tree/dev/hydenix/sources/themes) following the existing files as a template.
-2. register the theme in [`hydenix/sources/themes/default.nix`](https://github.com/ClementBobin/hydenix/blob/dev/hydenix/sources/themes/default.nix).
+1. add a `.nix` file under [`themes/` in hydenix-themes](https://github.com/ClementBobin/hydenix-themes/tree/main/themes) following the existing files as a template.
+2. register the theme in [`themes/default.nix`](https://github.com/ClementBobin/hydenix-themes/blob/main/themes/default.nix) (in the hydenix-themes repo, then run `tack update hydenix-themes` here).
 3. open a PR with a commit like `feat(themes): add My-Theme`.
 
 ## adding an SDDM theme
 
-1. add a `.nix` file under [`hydenix/sources/sddm/`](https://github.com/ClementBobin/hydenix/tree/dev/hydenix/sources/sddm).
-2. register it in [`hydenix/sources/sddm/default.nix`](https://github.com/ClementBobin/hydenix/blob/dev/hydenix/sources/sddm/default.nix).
+1. add a `.nix` file under [`sddm/` in hydenix-themes](https://github.com/ClementBobin/hydenix-themes/tree/main/sddm).
+2. register it in [`sddm/default.nix`](https://github.com/ClementBobin/hydenix-themes/blob/main/sddm/default.nix) (in hydenix-themes, then `tack update hydenix-themes` here).
 3. update the `hydenix.sddm.theme` enum in the module options if needed.

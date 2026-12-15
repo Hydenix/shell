@@ -107,10 +107,10 @@ see [home.file options](https://home-manager-options.extranix.com/?query=home.fi
 
 ### how do I add a new theme?
 
-themes must exist in [`hydenix/sources/themes/`](https://github.com/ClementBobin/hydenix/tree/dev/hydenix/sources/themes). to add your own:
+themes must exist in [`themes/` in hydenix-themes](https://github.com/ClementBobin/hydenix-themes/tree/main/themes). to add your own:
 
 1. open a PR to add a `.nix` file for your theme to that directory.
-2. once merged, add the theme name to `hydenix.hm.theme.themes` in your config.
+2. once merged, run `tack update hydenix-themes`, then add the theme name to `hydenix.hm.theme.themes` in your config.
 
 <!-- TODO: link to a full theme contribution guide once it exists -->
 
