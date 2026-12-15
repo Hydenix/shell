@@ -1,3 +1,21 @@
+# [2.0.0](https://github.com/Hydenix/shell/compare/v1.19.0...v2.0.0) (2026-12-15)
+
+* refactor!: flake-parts, import-tree and tack ([a3da475](https://github.com/Hydenix/shell/commit/a3da475b45c166f5f3712110f6a0cabb35dab616))
+
+### Bug Fixes
+
+* update flake.lock and remove nixpkgs-unstable input from flake.nix ([721a38a](https://github.com/Hydenix/shell/commit/721a38a16eb4a28fa9a4b39c4f7c48aa9952e522))
+
+### Features
+
+* add hydenix command for initialization and environment setup ([31691ab](https://github.com/Hydenix/shell/commit/31691abb1e3255821cbacdeae8402c393faa69d6))
+* expose hydenix/sources as flake packages ([0522009](https://github.com/Hydenix/shell/commit/052200986c73fb0ce7d673c3c9669872d82ea196))
+
+### BREAKING CHANGES
+
+* hydenix declares no flake inputs any more. Consumers reach
+  them through `lib.inputs` instead of `inputs`, and cannot use flake `follows`.
+
 # [1.19.0](https://github.com/ClementBobin/hydenix/compare/v1.18.0...v1.19.0) (2026-09-25)
 
 
