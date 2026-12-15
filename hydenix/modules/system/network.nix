@@ -26,18 +26,6 @@ in
     ];
 
     networking.networkmanager.enable = true;
-    networking.firewall = {
-      enable = true;
-      allowedTCPPorts = [
-        # SSH
-        22
-      ];
-      allowedUDPPorts = [
-        # DHCP
-        68
-        546
-      ];
-    };
   };
 }
 ;}

@@ -49,14 +49,12 @@ in
     };
 
     programs.hyprland = {
-      package = pkgs.hyprland;
-      portalPackage = pkgs.xdg-desktop-portal-hyprland;
       enable = true;
       withUWSM = true;
     };
 
     services.displayManager.defaultSession = "hyprland-uwsm";
-    services.dbus.enable = true;
+    #services.dbus.enable = true;
     programs.dconf.enable = true;
     programs.gnupg.agent = {
       enable = true;
