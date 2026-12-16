@@ -27,7 +27,7 @@ in
       gsettings-desktop-schemas
       gnome-settings-daemon
       gnome-tweaks
-      gnomeExtensions.window-gestures
+      gnomeExtensions.window-gestures-revived
       nwg-look
       adwaita-icon-theme
       emote
