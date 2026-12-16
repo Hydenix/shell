@@ -1,79 +1,100 @@
-{ inputs, nixosConfiguration, ... }:
+# QEMU VM for trying hydenix (or your own hydenix config) without installing it.
+#
+#   hydenix.lib.vmConfig {
+#     inherit inputs;                      # accepted for compatibility, not needed
+#     nixosConfiguration = myConfig;
+#
+#     # everything below is optional, these are the defaults
+#     user = "hydenix";                    # used for autoLogin
+#     memorySize = 8192;                   # MiB
+#     cores = 4;
+#     diskSize = 32768;                    # MiB, the qcow2 image is sparse
+#     resolution = { x = 1920; y = 1080; };
+#     sshPort = 2222;                      # ssh -p 2222 <user>@localhost
+#     autoLogin = false;                   # skip the SDDM login screen
+#     extraModules = [ ];                  # extra VM-only NixOS modules
+#   }
+#
+# Every VM setting here is a `lib.mkDefault`, so `extraModules` (or your own
+# `virtualisation.vmVariant`) can override any of it with a plain assignment.
+{
+  nixosConfiguration,
+  user ? "hydenix",
+  memorySize ? 8192,
+  cores ? 4,
+  diskSize ? 32768,
+  resolution ? {
+    x = 1920;
+    y = 1080;
+  },
+  sshPort ? 2222,
+  autoLogin ? false,
+  extraModules ? [ ],
+  ...
+}:
 nixosConfiguration.extendModules {
   modules = [
     (
-      { config, pkgs, ... }:
+      { lib, pkgs, ... }:
       {
+        # Everything lives in vmVariant so the extended configuration stays
+        # identical to the real system everywhere except the VM build.
         virtualisation.vmVariant = {
-          virtualisation.forwardPorts = [
-            {
-              from = "host";
-              host.port = 2222;
-              guest.port = 22;
-            }
-          ];
-          imports = [
-            inputs.nixos-hardware.nixosModules.common-gpu-amd
-            inputs.nixos-hardware.nixosModules.common-cpu-intel
-          ];
+          imports = extraModules;
+
           virtualisation = {
-            memorySize = 8192;
-            cores = 6;
-            diskSize = 20480;
-            qemu = {
-              options = [
-                "-device virtio-vga-gl,xres=1920,yres=1080"
-                "-display gtk,gl=on,grab-on-hover=on"
-                "-usb -device usb-tablet"
-                "-cpu host"
-                "-enable-kvm"
-                "-machine q35,accel=kvm"
-              ];
-            };
-          };
-          #! you can set this to skip login for sddm
-          # services.displayManager.autoLogin = {
-          #   enable = true;
-          #   user = "hydenix";
-          # };
-          services.xserver = {
-            videoDrivers = [
-              "virtio"
+            memorySize = lib.mkDefault memorySize;
+            cores = lib.mkDefault cores;
+            diskSize = lib.mkDefault diskSize;
+
+            # Keep nix store writes (rebuilds, installs) on the disk image
+            # instead of in RAM, so the VM doesn't run out of memory.
+            writableStoreUseTmpfs = lib.mkDefault false;
+
+            # Bound to localhost only. The VM ships with a well-known default
+            # password, so it must not be reachable from the host's network.
+            forwardPorts = lib.mkDefault [
+              {
+                from = "host";
+                host.address = "127.0.0.1";
+                host.port = sshPort;
+                guest.port = 22;
+              }
+            ];
+
+            qemu.options = [
+              # virtio-vga-gl is the only display adapter. Without `-vga none`
+              # the guest also sees a second, non-accelerated VGA device.
+              "-vga none"
+              "-device virtio-vga-gl,xres=${toString resolution.x},yres=${toString resolution.y}"
+              "-display gtk,gl=on,grab-on-hover=on"
+              "-usb -device usb-tablet"
+              "-cpu host"
+              "-machine q35,accel=kvm"
             ];
           };
 
-          system.stateVersion = "26.05";
-        };
+          # virtio-gpu is driven by the KMS modesetting driver (this only
+          # matters for X11 sessions such as the SDDM greeter).
+          services.xserver.videoDrivers = lib.mkDefault [ "modesetting" ];
+          hardware.graphics.enable = lib.mkDefault true;
+          services.qemuGuest.enable = lib.mkDefault true;
 
-        # Enable SSH server
-        services.openssh = {
-          enable = true;
-          settings = {
-            PermitRootLogin = "no";
-            PasswordAuthentication = true;
+          services.openssh = {
+            enable = lib.mkDefault true;
+            settings = {
+              PermitRootLogin = lib.mkDefault "no";
+              PasswordAuthentication = lib.mkDefault true;
+            };
           };
+
+          services.displayManager.autoLogin = lib.mkIf autoLogin {
+            enable = true;
+            inherit user;
+          };
+
+          environment.systemPackages = [ pkgs.git ];
         };
-
-        virtualisation.libvirtd.enable = true;
-        environment.systemPackages = with pkgs; [
-          open-vm-tools
-          spice-gtk
-          spice-vdagent
-          spice
-        ];
-        services.qemuGuest.enable = true;
-        services.spice-vdagentd = {
-          enable = true;
-        };
-        hardware.graphics.enable = true;
-
-        boot.kernelParams = [
-          # "nomodeset"
-          "vga=0x0340"
-        ];
-
-        # Enable verbose logging for home-manager
-        home-manager.verbose = true;
       }
     )
   ];

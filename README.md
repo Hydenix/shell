@@ -108,6 +108,21 @@ if your system supports virtualisation, the NixOS VM is a great way to try hyden
 nix run github:Hydenix/shell
 ```
 
+the VM gets 8 GiB of RAM, 4 cores and a sparse 32 GiB disk by default, and needs KVM on the host. log in as `hydenix` (password `hydenix`), or over ssh, which is forwarded to `localhost:2222` and is only reachable from your own machine.
+
+to run your own configuration in the VM, use the template's `vm` output (`nix run .#vm`). it can be tuned from `flake.nix`:
+
+```nix
+hydenix.lib.vmConfig {
+  inherit inputs;
+  nixosConfiguration = hydenixConfig;
+  memorySize = 16384;                  # MiB
+  cores = 8;
+  resolution = { x = 2560; y = 1440; };
+  autoLogin = true;                    # skip the login screen
+}
+```
+
 > [!NOTE]
 > any configuration changes require the VM to be rebuilt. run `rm hydenix.qcow2` to discard the old image.
 

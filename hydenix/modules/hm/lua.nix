@@ -57,6 +57,11 @@ in
 
           export PKG_CONFIG_PATH="${pkgs.glib.dev}/lib/pkgconfig:${pkgs.libffi.dev}/lib/pkgconfig:${pkgs.gobject-introspection.dev}/lib/pkgconfig:${pkgs.openssl.dev}/lib/pkgconfig:$PKG_CONFIG_PATH"
 
+          # Rocks with C sources (luasocket, luasec, ...) are compiled by luarocks.
+          # NixOS has no compiler on PATH by default, so provide one for this wrapper
+          # only, instead of installing gcc for the whole user.
+          export PATH="${lib.makeBinPath [ pkgs.gcc pkgs.gnumake pkgs.pkg-config ]}:$PATH"
+
           for arg in "$@"; do
             if [ "$arg" = "install" ]; then
               exec "$REAL_LUAROCKS" "$@" OPENSSL_DIR="${pkgs.openssl.dev}" OPENSSL_INCDIR="${pkgs.openssl.dev}/include" OPENSSL_LIBDIR="${pkgs.openssl.out}/lib"
