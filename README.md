@@ -1,38 +1,32 @@
+<p align="center">
+  <img alt="header" src="https://shieldcn.dev/header/glow.svg?title=hydenix&amp;subtitle=nix+shell+for+HyDE&amp;logo=https%3A%2F%2Fraw.githubusercontent.com%2FHydenix%2F.github%2Fmain%2Fimg%2Fhydenix-icon-snowflake-hex-dark.svg&amp;mode=dark" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/Hydenix/shell"><img alt="GitHub stars" src="https://shieldcn.dev/github/Hydenix/shell/stars.svg" /></a>
+  <a href="https://github.com/Hydenix/shell/releases"><img alt="Release" src="https://shieldcn.dev/github/Hydenix/shell/release.svg" /></a>
+  <a href="https://github.com/Hydenix/shell/commits"><img alt="Last commit" src="https://shieldcn.dev/github/Hydenix/shell/last-commit.svg" /></a>
+  <a href="https://github.com/Hydenix/shell/blob/HEAD/LICENSE"><img alt="License" src="https://shieldcn.dev/github/Hydenix/shell/license.svg" /></a>
+  <a href="https://github.com/Hydenix/shell/actions/workflows/flake-check.yml"><img alt="CI status" src="https://github.com/Hydenix/shell/actions/workflows/flake-check.yml/badge.svg" /></a>
+  <a href="https://discord.gg/AYbJ9MJez7"><img alt="Discord members" src="https://shieldcn.dev/discord/members/AYbJ9MJez7.svg" /></a>
+</p>
+
 <div align="center">
 
-[![NixOS Unstable](https://img.shields.io/badge/NixOS-unstable-ebbcba.svg?style=flat-square&logo=NixOS&logoColor=white)](https://nixos.org)
-[![Release](https://img.shields.io/github/v/release/Hydenix/shell?style=flat-square&color=c79bf0)](https://github.com/Hydenix/shell/releases)
-[![Last Commit](https://img.shields.io/github/last-commit/Hydenix/shell/dev?style=flat-square&color=ebbcba)](https://github.com/Hydenix/shell/commits/dev)
-[![Nix Flake Check](https://img.shields.io/github/actions/workflow/status/Hydenix/shell/flake-check.yml?style=flat-square&color=c79bf0&label=flake%20check)](https://github.com/Hydenix/shell/actions/workflows/flake-check.yml)
+<video alt="Demo" src="https://github.com/user-attachments/assets/7f8fadc8-e293-4482-a851-e9c6464f5265"></video>
 
 </div>
 
-<div align="center">
-<a href="https://discord.gg/AYbJ9MJez7">
-<img alt="Dynamic JSON Badge" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscordapp.com%2Fapi%2Finvites%2FmT5YqjaJFh%3Fwith_counts%3Dtrue&query=%24.approximate_member_count&suffix=%20members&style=for-the-badge&logo=discord&logoSize=auto&label=The%20HyDe%20Project&labelColor=ebbcba&color=c79bf0">
-</a>
-<br>
+## Overview
 
-<video alt="Demo" src="https://github.com/user-attachments/assets/7f8fadc8-e293-4482-a851-e9c6464f5265">
+A NixOS and Home Manager configuration for [HyDE](https://github.com/HyDE-Project/HyDE).
 
-</div>
-
-<br>
-
-<img align="right" width="75px" alt="NixOS" src="https://github.com/HyDE-Project/HyDE/blob/master/Source/assets/nixos.png?raw=true"/>
-
-# hydenix
-
-a nixos and home-manager configuration for [HyDE](https://github.com/HyDE-Project/HyDE)
-
-**features / why nixos?**
-
-- declarative `hydenix` and `hydenix.hm` configuration options
-- leveraged module system — easily extend, disable, or override any module
-- close feature parity with [HyDE](https://github.com/HyDE-Project/HyDE)
-- every community [hyde-gallery theme](https://github.com/HyDE-Project/hyde-gallery) ([70+ themes](https://github.com/Hydenix/gallery), packaged in their own repo)
-- reproducible environments with easy rollbacks
-- version control for your entire desktop
+- ❄️ Declarative `hydenix` and `hydenix.hm` options
+- 🧩 Extend, disable or override any module
+- 🖥️ Close feature parity with HyDE
+- 🎨 Every community theme, packaged in [gallery](https://github.com/Hydenix/gallery)
+- ↩️ Reproducible environments with easy rollbacks
+- 📜 Version control for your entire desktop
 
 ## requirements
 
@@ -56,6 +50,13 @@ sudo nixos-generate-config --show-hardware-config > hardware-configuration.nix
 git init && git add .
 
 # build and switch
+sudo nixos-rebuild switch --flake .#hydenix
+```
+
+`flake.lock` pins your version, so you don't need tack. To move to a newer one:
+
+```sh
+nix flake update hydenix
 sudo nixos-rebuild switch --flake .#hydenix
 ```
 
@@ -111,3 +112,15 @@ nix run github:Hydenix/shell
 > any configuration changes require the VM to be rebuilt. run `rm hydenix.qcow2` to discard the old image.
 
 if you run into issues, see the [VM guide](./template/docs/faq.md#how-do-i-run-hyprland-in-a-vm).
+
+<p align="center">
+  <img alt="star history" src="https://shieldcn.dev/chart/github/stars/Hydenix/shell.svg?logo=false" />
+</p>
+
+<p align="center">
+  <img alt="issues over time" src="https://shieldcn.dev/chart/github/issues/Hydenix/shell.svg" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/Hydenix/shell/graphs/contributors"><img alt="contributors" src="https://shieldcn.dev/contributors/Hydenix/shell.svg?mode=dark" /></a>
+</p>
