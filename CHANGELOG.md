@@ -1,3 +1,9 @@
+## [2.1.1](https://github.com/Hydenix/shell/compare/v2.1.0...v2.1.1) (2026-12-17)
+
+### Bug Fixes
+
+* update dependencies in pins.lock.json to latest revisions ([43dd8d8](https://github.com/Hydenix/shell/commit/43dd8d8a3e0df391d2cfc90ff554a9b77596ff8f))
+
 # [2.1.0](https://github.com/Hydenix/shell/compare/v2.0.0...v2.1.0) (2026-12-17)
 
 ### Features
