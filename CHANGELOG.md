@@ -1,3 +1,9 @@
+# [2.1.0](https://github.com/Hydenix/shell/compare/v2.0.0...v2.1.0) (2026-12-17)
+
+### Features
+
+* Add demo video to README ([5a4b75a](https://github.com/Hydenix/shell/commit/5a4b75a02213264b6fb05a3c167bddb5a81a43dd))
+
 # [2.0.0](https://github.com/Hydenix/shell/compare/v1.19.0...v2.0.0) (2026-12-15)
 
 * refactor!: flake-parts, import-tree and tack ([a3da475](https://github.com/Hydenix/shell/commit/a3da475b45c166f5f3712110f6a0cabb35dab616))

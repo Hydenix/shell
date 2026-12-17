@@ -11,7 +11,7 @@
   <a href="https://discord.gg/AYbJ9MJez7"><img alt="Discord members" src="https://shieldcn.dev/discord/members/AYbJ9MJez7.svg" /></a>
 </p>
 
-<div align="center">
+<div align="center"> 
 
 <video alt="Demo" src="https://github.com/user-attachments/assets/7f8fadc8-e293-4482-a851-e9c6464f5265"></video>
 
