@@ -8,10 +8,10 @@
 recomposable = true
 
 [inputs.nixpkgs]
-url = "github:nixos/nixpkgs/release-26.05"
+url = "github:nixos/nixpkgs/release-26.11"
 
 [inputs.home-manager]
-url = "github:nix-community/home-manager/release-26.05"
+url = "github:nix-community/home-manager/release-26.11"
 follows = { nixpkgs = "nixpkgs" }
 
 [inputs.nixos-hardware]
@@ -43,7 +43,6 @@ flake = false
 
 [inputs.flake-parts]
 url = "github:hercules-ci/flake-parts"
-follows = { nixpkgs-lib = "nixpkgs" }
 
 [inputs.import-tree]
 url = "github:denful/import-tree"
