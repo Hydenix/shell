@@ -1,3 +1,9 @@
+## [2.2.2](https://github.com/Hydenix/shell/compare/v2.2.1...v2.2.2) (2026-12-19)
+
+### Bug Fixes
+
+* enhance theme handling with warnings for missing themes ([bbe2862](https://github.com/Hydenix/shell/commit/bbe2862acde71c665f44b77461196dbda263abd6))
+
 ## [2.2.1](https://github.com/Hydenix/shell/compare/v2.2.0...v2.2.1) (2026-12-19)
 
 ### Bug Fixes
