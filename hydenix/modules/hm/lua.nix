@@ -20,6 +20,10 @@ in
         luasocket
         argparse
         dkjson
+        # lgi is provided by nixpkgs so it is rebuilt against the current
+        # GLib / Lua on every update, instead of living as a stale C module
+        # in ~/.local/state/hyde/lua_env
+        lgi
       ]))
       gobject-introspection
       glib
@@ -44,6 +48,18 @@ in
             ln -sf "$tp" "$LUADIR/lib/girepository-1.0/"
           fi
         done
+      fi
+    '';
+
+    # Remove a leftover lgi rock from the luarocks tree: it comes before the
+    # nixpkgs one in package.path and would shadow it.
+    home.activation.removeHydeLuarocksLgi = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      LUADIR="$HOME/.local/state/hyde/lua_env"
+      if [ -d "$LUADIR/lib/luarocks/rocks-5.5/lgi" ]; then
+        (
+          export PATH="${lib.makeBinPath [ pkgs.lua55Packages.luarocks pkgs.lua5_5 ]}:$PATH"
+          luarocks --lua-version 5.5 --tree "$LUADIR" remove lgi || true
+        )
       fi
     '';
 

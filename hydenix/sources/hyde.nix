@@ -48,6 +48,18 @@ pkgs.stdenv.mkDerivation {
     # PATCH gamelauncher.sh
     sed -i 's|exec "\$cmd"|exec $cmd|' Configs/.local/lib/hyde/gamelauncher.sh
 
+    # lgi is provided by nixpkgs (lua5_5.withPackages), so rebuilt against the
+    # current GLib/Lua on every update. Drop it from the luarocks bootstrap,
+    # and remove the trailing comma left on the previous entry.
+    sed -i '/lgi-scm-1.rockspec/d' Configs/.local/lib/hyde/pyutils/lua_env.json
+    sed -i 's|{"name": "luafilesystem", "version": "1.9.0-1"},|{"name": "luafilesystem", "version": "1.9.0-1"}|' \
+      Configs/.local/lib/hyde/pyutils/lua_env.json
+    if grep -q 'lgi-scm-1' Configs/.local/lib/hyde/pyutils/lua_env.json; then
+      echo "lua_env.json: lgi bootstrap entry still present" >&2
+      exit 1
+    fi
+    grep -q '"luafilesystem", "version": "1.9.0-1"}$' Configs/.local/lib/hyde/pyutils/lua_env.json
+
     # BUILD FONTS
     mkdir -p $out/share/fonts/truetype
     for fontarchive in ./Source/arcs/Font_*.tar.gz; do
