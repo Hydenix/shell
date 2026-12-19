@@ -1,3 +1,9 @@
+## [2.2.1](https://github.com/Hydenix/shell/compare/v2.2.0...v2.2.1) (2026-12-19)
+
+### Bug Fixes
+
+* improve comments and versioning logic in hydenix reload script ([80d8d93](https://github.com/Hydenix/shell/commit/80d8d93e7815c5022e4deb900053c8d9ec27ca2b))
+
 # [2.2.0](https://github.com/Hydenix/shell/compare/v2.1.1...v2.2.0) (2026-12-19)
 
 ### Bug Fixes
