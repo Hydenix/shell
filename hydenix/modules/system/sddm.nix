@@ -13,8 +13,14 @@ let
   # Helper function to find a theme package by name, returns null if not found
   findThemeByName = themeName: pkgs.gallery-sddm.${themeName} or null;
 
-  # Filter out themes that don't have corresponding packages
   activeThemePkg = findThemeByName cfg.theme;
+
+  # The active theme plus any extra ones to install.
+  requested = lib.unique ([ cfg.theme ] ++ cfg.themes);
+
+  # Names the gallery doesn't have. They are skipped with a warning, never an error.
+  missingThemes = lib.filter (name: findThemeByName name == null) requested;
+  extraPackages = lib.filter (p: p != null) (map findThemeByName (lib.remove cfg.theme requested));
 in
 {
   options.hydenix.sddm = {
@@ -29,13 +35,26 @@ in
       default = "sddm-astronaut-theme";
       description = "Active SDDM theme name";
     };
+
+    themes = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [ ];
+      description = "Extra SDDM themes to install, by gallery name. Names the gallery doesn't have are skipped with a warning.";
+    };
   };
 
   config = lib.mkIf cfg.enable {
+    # Printed by nixos-rebuild when the configuration is built.
+    warnings = map (
+      name:
+      "hydenix.sddm: theme \"${name}\" was not found in the gallery, so it was skipped."
+      + lib.optionalString (name == cfg.theme) " It is still set as the active theme by name; SDDM falls back to its default unless another package provides it."
+    ) missingThemes;
+
     environment.systemPackages = with pkgs; [
       hyde
       sddm-astronaut
-    ] ++ lib.optional (activeThemePkg != null) activeThemePkg;
+    ] ++ lib.optional (activeThemePkg != null) activeThemePkg ++ extraPackages;
 
     # Add this section to ensure cursor theme is properly loaded
     environment.sessionVariables = {

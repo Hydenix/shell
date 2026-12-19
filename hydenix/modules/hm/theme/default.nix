@@ -12,8 +12,14 @@ let
   # Helper function to find a theme package by name, returns null if not found
   findThemeByName = themeName: pkgs.gallery-themes.${themeName} or null;
 
+  # Names the gallery doesn't have. They are skipped with a warning, never an error.
+  missingThemes = lib.filter (themeName: findThemeByName themeName == null) cfg.themes;
+
   # Filter out themes that don't have corresponding packages
   availableThemes = lib.filter (themeName: findThemeByName themeName != null) cfg.themes;
+
+  # With random themes the active name isn't used, so it can't be wrong.
+  activeMissing = cfg.random == "none" && !(builtins.elem cfg.active availableThemes);
 
   # Determine the command to run using the absolute home directory path
   themeCommand =
@@ -46,7 +52,7 @@ in
         "Catppuccin Mocha"
         "Catppuccin Latte"
       ];
-      description = "Available theme names";
+      description = "Themes to install, by gallery name. Names the gallery doesn't have are skipped with a warning.";
     };
 
     random = lib.mkOption {
@@ -62,6 +68,17 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    # Printed by home-manager when the configuration is built or switched.
+    warnings =
+      map (
+        name:
+        "hydenix.hm.theme.themes: theme \"${name}\" was not found in the gallery, so it was skipped."
+      ) missingThemes
+      ++ lib.optional activeMissing (
+        "hydenix.hm.theme.active: \"${cfg.active}\" is not an installed theme"
+        + " (add it to hydenix.hm.theme.themes, and check its spelling). The theme switch will fail."
+      );
+
     # Create a combined theme package using symlinkJoin with only selected themes
     home.packages = [
       (pkgs.symlinkJoin {
