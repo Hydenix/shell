@@ -1,3 +1,4 @@
+{ self, ... }:
 { flake.modules.homeManager.hydenix =
 
 {
@@ -10,8 +11,9 @@
 let
   cfg = config.hydenix.hm.hyde.reloadOnUpgrade;
 
-  # Changes whenever the HyDE files hydenix installs change, which is what a hydenix upgrade does.
-  version = "${pkgs.hyde}";
+  # Changes whenever hydenix changes: a new release, a new commit, or a local edit.
+  # `self` is hydenix's own source in the store; pkgs.hyde covers the HyDE files it installs.
+  version = "${self.outPath or "unknown"}:${pkgs.hyde}";
 
   script = pkgs.writeShellScript "hydenix-reload-on-upgrade" ''
     set -u
@@ -53,7 +55,7 @@ in
       default = config.hydenix.hm.hyde.enable;
       description = ''
         Run `hyde-shell reload` once after Hyprland starts, on the first login after
-        installing hydenix and on the first login after each upgrade.
+        installing hydenix and on the first login after any change to hydenix.
       '';
     };
   };
