@@ -1,3 +1,13 @@
+# [2.2.0](https://github.com/Hydenix/shell/compare/v2.1.1...v2.2.0) (2026-12-19)
+
+### Bug Fixes
+
+* update luarocks configuration to remove lgi and clean up lua_env ([abd345d](https://github.com/Hydenix/shell/commit/abd345da54be55023050f7690326eee91908d767))
+
+### Features
+
+* add hydenix reload-on-upgrade script for Hyprland integration ([f356a57](https://github.com/Hydenix/shell/commit/f356a57dcd404a6b6926e268b6381d689d82a963))
+
 ## [2.1.1](https://github.com/Hydenix/shell/compare/v2.1.0...v2.1.1) (2026-12-17)
 
 ### Bug Fixes
